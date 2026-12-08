@@ -86,6 +86,20 @@ const ADMIN_CREDENTIALS = {
 const ADMIN_SESSION_KEY = "vellora_admin_authenticated";
 const STORAGE_PRODUCTS_KEY = "vellora_products_v2";
 const STORAGE_ORDERS_KEY = "vellora_orders_v2";
+const PRODUCT_IMAGE_PATHS = {
+    "Bella.jpeg": "img/Bella.jpeg",
+    "Hamperts.jpeg": "img/Hamperts.jpeg",
+    "Pasmina Kaos.jpeg": "img/Pasmina Kaos.jpeg",
+    "Segi Empat.jpeg": "img/Segi Empat.jpeg"
+};
+
+function resolveProductImagePath(image) {
+    if (typeof image !== "string" || !image) return image;
+    const relativePath = image.replace(/\\/g, "/");
+    if (relativePath.startsWith("/") || /^[a-z][a-z\d+.-]*:/i.test(relativePath)) return image;
+    const fileName = relativePath.replace(/^\.\//, "");
+    return PRODUCT_IMAGE_PATHS[fileName] || image;
+}
 
 const DEFAULT_PRODUCTS = [
     {
@@ -96,7 +110,7 @@ const DEFAULT_PRODUCTS = [
         badge: "Favorit",
         price: 30000,
         stock: 28,
-        image: "Bella.jpeg",
+        image: "img/Bella.jpeg",
         description: "Kerudung segi empat andalan mahasiswi. Tegak di dahi, ringan, adem, dan tidak menerawang.",
         colors: [
             { name: "Warm Beige", hex: "#DECBB7" },
@@ -114,7 +128,7 @@ const DEFAULT_PRODUCTS = [
         badge: "",
         price: 38000,
         stock: 4,
-        image: "Pasmina Kaos.jpeg",
+        image: "img/Pasmina Kaos.jpeg",
         description: "Bahan bertekstur pasir lembut yang sangat mudah dibentuk draping cantik dan jatuh anggun.",
         colors: [
             { name: "Oatmeal", hex: "#DFD7CC" },
@@ -132,7 +146,7 @@ const DEFAULT_PRODUCTS = [
         badge: "Baru",
         price: 35000,
         stock: 15,
-        image: "",
+        image: "img/Hamperts.jpeg",
         description: "Praktis langsung pakai dalam 5 detik! Adem, elastis, dengan pet antem (anti tembem) yang rapi.",
         colors: [
             { name: "Dusty Rose", hex: "#CE939F" },
@@ -149,7 +163,7 @@ const DEFAULT_PRODUCTS = [
         badge: "Eksklusif",
         price: 55000,
         stock: 9,
-        image: "",
+        image: "img/Segi Empat.jpeg",
         description: "Motif floral minimalis khas Vellora & Co dengan pinggiran lasercut rapi yang memberi kesan mewah.",
         colors: [
             { name: "Blush Floral", hex: "#E2B2BC" },
@@ -166,7 +180,7 @@ const DEFAULT_PRODUCTS = [
         badge: "",
         price: 38000,
         stock: 0,
-        image: "",
+        image: "img/Pasmina Kaos.jpeg",
         description: "Lipit plisket rapat tanpa garis tengah, memberikan volume cantik dan tidak mudah lepek.",
         colors: [
             { name: "Nude Peach", hex: "#E5C1B3" },
@@ -203,7 +217,12 @@ function loadProductsFromStorage() {
         const raw = localStorage.getItem(STORAGE_PRODUCTS_KEY);
         if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
+            if (Array.isArray(parsed)) {
+                return parsed.map(product => ({
+                    ...product,
+                    image: resolveProductImagePath(product.image)
+                }));
+            }
         }
     } catch (e) {
         console.warn("Gagal memuat produk dari localStorage:", e);
@@ -240,7 +259,12 @@ const SAMPLE_HIJAB_PRESETS = {
 };
 
 function escapeAttr(str) {
-    return String(str || "").replace(/"/g, """).replace(/'/g, "'");
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 }
 
 function saveOrdersToStorage() {

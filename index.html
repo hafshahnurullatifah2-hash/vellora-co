@@ -1,843 +1,1729 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vellora & Co — Koleksi Kerudung Nyaman & Modis</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <!-- File CSS Terpisah -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css" />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        vellora: {
-                            cream: '#FFFDF9',
-                            beige: '#F7F3EE',
-                            sand: '#E8DFD3',
-                            pink: '#D8A4A4',
-                            pinkDark: '#C28585',
-                            pinkLight: '#F6E7E7',
-                            dark: '#3E3636',
-                            muted: '#7A6E6E'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        };
-    </script>
-</head>
-<body class="bg-vellora-cream text-vellora-dark antialiased selection:bg-vellora-pink selection:text-white">
-
+  </head>
+  <body>
     <!-- ================= NAVBAR / HEADER ================= -->
-    <header class="sticky top-0 z-40 bg-vellora-cream/90 backdrop-blur-md border-b border-vellora-sand">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo Brand -->
-                <a href="#beranda" onclick="switchView('store')" class="flex items-center gap-3 group" aria-label="Vellora & Co Beranda">
-                    <span class="brand-logo-mark h-12 sm:h-13 w-auto px-2.5 py-1 rounded-2xl bg-white border border-vellora-sand/90 shadow-2xs group-hover:border-vellora-pinkDark group-hover:scale-[1.02]">
-                        <svg viewBox="0 0 280 120" class="h-full w-auto" role="img" aria-label="Logo Vellora &.CO">
-                            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M58 26 C40 22, 26 34, 30 48 C33 58, 46 60, 56 52 C68 42, 86 24, 98 15 C100 13, 101 16, 97 23 C81 51, 63 82, 50 103 C47 107, 44 105, 46 98 C50 82, 55 64, 56 52" stroke-width="2.4"/>
-                                <path d="M99 17 C84 45, 66 77, 50 103" stroke-width="4.6"/>
-                                <path d="M50 103 C60 88, 69 77, 78 72" stroke-width="3.2"/>
-                                <path d="M52 91 C51 102, 62 106, 76 100 C102 88, 146 86, 188 94 C194 95, 198 99, 200 104" stroke-width="3.6"/>
-                            </g>
-                            <text x="74" y="77" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="24" font-weight="500" letter-spacing="3.5">ELLORA</text>
-                            <text x="195" y="45" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="13.5" font-weight="500" letter-spacing="1.5">&.CO</text>
-                        </svg>
-                    </span>
-                    <div class="hidden sm:block">
-                        <span class="font-serif text-xl font-bold tracking-tight text-vellora-dark block leading-none">Vellora & Co</span>
-                        <span class="text-[10px] uppercase tracking-widest text-vellora-muted font-medium">Muslimah Essentials</span>
-                    </div>
-                </a>
-
-                <!-- Navigasi Desktop -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#beranda" onclick="switchView('store')" class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition">Beranda</a>
-                    <a href="#katalog" onclick="switchView('store')" class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition">Katalog</a>
-                    <a href="#cara-pesan" onclick="switchView('store')" class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition">Cara Pesan</a>
-                    <button onclick="handleAdminNavClick()" id="nav-admin-btn" class="text-sm font-medium px-4 py-1.5 rounded-full bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition flex items-center gap-2 border border-vellora-sand/70">
-                        <i id="nav-admin-icon" class="fa-solid fa-lock text-vellora-pinkDark text-xs"></i>
-                        <span id="nav-admin-label">Admin</span>
-                        <span id="admin-order-badge" class="hidden bg-vellora-pinkDark text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">2</span>
-                    </button>
-                </nav>
-
-                <!-- Tombol Aksi Cepat & Menu Mobile -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openOrderModal()" class="bg-vellora-pink hover:bg-vellora-pinkDark text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Pesan Cepat</span>
-                    </button>
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition" aria-label="Buka Menu">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
+    <header
+      class="sticky top-0 z-40 bg-vellora-cream/90 backdrop-blur-md border-b border-vellora-sand"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo Brand -->
+          <a
+            href="#beranda"
+            onclick="switchView('store')"
+            class="flex items-center gap-3 group"
+            aria-label="Vellora & Co Beranda"
+          >
+            <span
+              class="brand-logo-mark h-12 sm:h-13 w-auto px-2.5 py-1 rounded-2xl bg-white border border-vellora-sand/90 shadow-2xs group-hover:border-vellora-pinkDark group-hover:scale-[1.02]"
+            >
+              <svg
+                viewBox="0 0 280 120"
+                class="h-full w-auto"
+                role="img"
+                aria-label="Logo Vellora &.CO"
+              >
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M58 26 C40 22, 26 34, 30 48 C33 58, 46 60, 56 52 C68 42, 86 24, 98 15 C100 13, 101 16, 97 23 C81 51, 63 82, 50 103 C47 107, 44 105, 46 98 C50 82, 55 64, 56 52"
+                    stroke-width="2.4"
+                  />
+                  <path d="M99 17 C84 45, 66 77, 50 103" stroke-width="4.6" />
+                  <path d="M50 103 C60 88, 69 77, 78 72" stroke-width="3.2" />
+                  <path
+                    d="M52 91 C51 102, 62 106, 76 100 C102 88, 146 86, 188 94 C194 95, 198 99, 200 104"
+                    stroke-width="3.6"
+                  />
+                </g>
+                <text
+                  x="74"
+                  y="77"
+                  fill="currentColor"
+                  font-family="'Playfair Display', Georgia, serif"
+                  font-size="24"
+                  font-weight="500"
+                  letter-spacing="3.5"
+                >
+                  ELLORA
+                </text>
+                <text
+                  x="195"
+                  y="45"
+                  fill="currentColor"
+                  font-family="'Playfair Display', Georgia, serif"
+                  font-size="13.5"
+                  font-weight="500"
+                  letter-spacing="1.5"
+                >
+                  &.CO
+                </text>
+              </svg>
+            </span>
+            <div class="hidden sm:block">
+              <span
+                class="font-serif text-xl font-bold tracking-tight text-vellora-dark block leading-none"
+                >Vellora & Co</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-vellora-muted font-medium"
+                >Muslimah Essentials</span
+              >
             </div>
-        </div>
+          </a>
 
-        <!-- Dropdown Navigasi Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-vellora-cream border-b border-vellora-sand px-4 pt-2 pb-5 space-y-2">
-            <a href="#beranda" onclick="switchView('store'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige">Beranda</a>
-            <a href="#katalog" onclick="switchView('store'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige">Katalog Kerudung</a>
-            <a href="#cara-pesan" onclick="switchView('store'); toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige">Cara Pemesanan</a>
-            <button onclick="handleAdminNavClick(); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-vellora-beige text-vellora-dark flex items-center justify-between">
-                <span><i id="mobile-admin-icon" class="fa-solid fa-lock text-vellora-pinkDark mr-2"></i><span id="mobile-admin-label">Admin (Login)</span></span>
-                <span id="mobile-admin-badge" class="hidden bg-vellora-pinkDark text-white text-xs px-2 py-0.5 rounded-full">2</span>
+          <!-- Navigasi Desktop -->
+          <nav class="hidden md:flex items-center space-x-8">
+            <a
+              href="#beranda"
+              onclick="switchView('store')"
+              class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition"
+              >Beranda</a
+            >
+            <a
+              href="#katalog"
+              onclick="switchView('store')"
+              class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition"
+              >Katalog</a
+            >
+            <a
+              href="#cara-pesan"
+              onclick="switchView('store')"
+              class="nav-link text-sm font-medium text-vellora-dark hover:text-vellora-pinkDark transition"
+              >Cara Pesan</a
+            >
+            <button
+              onclick="handleAdminNavClick()"
+              id="nav-admin-btn"
+              class="text-sm font-medium px-4 py-1.5 rounded-full bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition flex items-center gap-2 border border-vellora-sand/70"
+            >
+              <i
+                id="nav-admin-icon"
+                class="fa-solid fa-lock text-vellora-pinkDark text-xs"
+              ></i>
+              <span id="nav-admin-label">Admin</span>
+              <span
+                id="admin-order-badge"
+                class="hidden bg-vellora-pinkDark text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                >2</span
+              >
             </button>
+          </nav>
+
+          <!-- Tombol Aksi Cepat & Menu Mobile -->
+          <div class="flex items-center gap-3">
+            <button
+              onclick="openOrderModal()"
+              class="bg-vellora-pink hover:bg-vellora-pinkDark text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition flex items-center gap-2"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Pesan Cepat</span>
+            </button>
+            <button
+              onclick="toggleMobileMenu()"
+              class="md:hidden p-2.5 rounded-xl bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition"
+              aria-label="Buka Menu"
+            >
+              <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- Dropdown Navigasi Mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-vellora-cream border-b border-vellora-sand px-4 pt-2 pb-5 space-y-2"
+      >
+        <a
+          href="#beranda"
+          onclick="
+            switchView('store');
+            toggleMobileMenu();
+          "
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige"
+          >Beranda</a
+        >
+        <a
+          href="#katalog"
+          onclick="
+            switchView('store');
+            toggleMobileMenu();
+          "
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige"
+          >Katalog Kerudung</a
+        >
+        <a
+          href="#cara-pesan"
+          onclick="
+            switchView('store');
+            toggleMobileMenu();
+          "
+          class="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-vellora-beige"
+          >Cara Pemesanan</a
+        >
+        <button
+          onclick="
+            handleAdminNavClick();
+            toggleMobileMenu();
+          "
+          class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-vellora-beige text-vellora-dark flex items-center justify-between"
+        >
+          <span
+            ><i
+              id="mobile-admin-icon"
+              class="fa-solid fa-lock text-vellora-pinkDark mr-2"
+            ></i
+            ><span id="mobile-admin-label">Admin (Login)</span></span
+          >
+          <span
+            id="mobile-admin-badge"
+            class="hidden bg-vellora-pinkDark text-white text-xs px-2 py-0.5 rounded-full"
+            >2</span
+          >
+        </button>
+      </div>
     </header>
 
     <!-- ================= TAMPILAN UTAMA TOKO (STOREFRONT) ================= -->
     <main id="store-view">
-        <!-- HERO SECTION -->
-        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-vellora-beige via-vellora-cream to-vellora-pinkLight/60 py-14 sm:py-20 lg:py-24 border-b border-vellora-sand">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-vellora-sand text-xs font-semibold text-vellora-pinkDark shadow-sm">
-                            <span class="w-2 h-2 rounded-full bg-vellora-pinkDark animate-pulse"></span>
-                            Koleksi Daily & Kampus Terbaru 2026
-                        </div>
-                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-vellora-dark leading-tight">
-                            Anggun & Nyaman di Setiap Langkah <span class="italic text-vellora-pinkDark">Muslimah Aktif.</span>
-                        </h1>
-                        <p class="text-vellora-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            Temukan berbagai pilihan kerudung berbahan adem, mudah dibentuk, modis untuk kuliah maupun aktivitas harian, dengan harga ramah di kantong mahasiswi,Remaja,tersedia untuk Hampers,Paket kado ulangtahun, Gif untuk hari guru, (Bisa request).
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                            <a href="#katalog" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-vellora-dark text-white font-semibold text-sm hover:bg-vellora-pinkDark transition shadow-md flex items-center justify-center gap-2">
-                                <span>Lihat Katalog</span>
-                                <i class="fa-solid fa-arrow-down text-xs"></i>
-                            </a>
-                            <button onclick="openOrderModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-vellora-dark border border-vellora-sand font-semibold text-sm hover:bg-vellora-beige transition flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-green-600 text-base"></i>
-                                <span>Pesan via WhatsApp</span>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-vellora-sand/80 max-w-lg mx-auto lg:mx-0">
-                            <div>
-                                <p class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark">Adem</p>
-                                <p class="text-xs text-vellora-muted">Bahan Pilihan Nyaman</p>
-                            </div>
-                            <div>
-                                <p class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark">15K–50K</p>
-                                <p class="text-xs text-vellora-muted">Harga Terjangkau</p>
-                            </div>
-                            <div>
-                                <p class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark">Fast</p>
-                                <p class="text-xs text-vellora-muted">Order Mudah via WA</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5">
-                        <div class="relative mx-auto max-w-md">
-                            <div class="absolute -inset-3 bg-vellora-pink/25 rounded-[2rem] rotate-3"></div>
-                            <div class="relative bg-white p-6 rounded-[2rem] shadow-lg border border-vellora-sand">
-                                <div class="aspect-[4/3] rounded-2xl bg-gradient-to-b from-vellora-beige to-vellora-pinkLight flex flex-col items-center justify-center p-6 relative overflow-hidden">
-                                    <!-- Ganti nama file / URL gambar kerudung kamu di atribut src di bawah ini -->
-                                    <img src="Hamperts.jpeg" alt="Pashmina Silk Premium" class="w-full h-full object-cover rounded-xl shadow-sm">
-                                    <span class="absolute bottom-3 text-xs font-semibold tracking-wider uppercase text-vellora-pinkDark bg-white/95 px-3 py-1 rounded-full shadow-xs">Best Seller Kampus</span>
-                                </div>
-                                <div class="mt-4 flex items-center justify-between">
-                                    <div>
-                                        <h3 class="font-serif text-lg font-bold text-vellora-dark">Pashmina Silk Premium</h3>
-                                        <p class="text-xs text-vellora-muted">Lembut, flowy & tidak mudah kusut</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= KATALOG PRODUK SECTION ================= -->
-        <section id="katalog" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-vellora-pinkDark">Koleksi Pilihan</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-vellora-dark mt-1">Katalog Kerudung Vellora & Co</h2>
-                <p class="text-sm sm:text-base text-vellora-muted mt-2">
-                    Pilih model dan klik bulat warna pada kartu untuk melihat pratinjau warna sebelum memesan.
-                </p>
-            </div>
-
-            <div class="bg-white p-4 rounded-2xl border border-vellora-sand shadow-sm mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
-                <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
-                    <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-dark text-white transition">
-                        Semua Model
-                    </button>
-                    <button onclick="setCategory('Pashmina')" data-cat="Pashmina" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition">
-                        Pashmina
-                    </button>
-                    <button onclick="setCategory('Segi Empat')" data-cat="Segi Empat" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition">
-                        Segi Empat
-                    </button>
-                    <button onclick="setCategory('Bergo')" data-cat="Bergo" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition">
-                        Bergo
-                    </button>
-                </div>
-
-                <div class="relative w-full md:w-72">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"></i>
-                    <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Cari nama atau bahan kerudung..."
-                        class="w-full pl-10 pr-4 py-2.5 rounded-full bg-vellora-cream border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark transition">
-                </div>
-            </div>
-
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
-
-            <div id="empty-catalog-state" class="hidden text-center py-16 bg-white rounded-3xl border border-vellora-sand">
-                <i class="fa-regular fa-face-frown text-4xl text-vellora-pink mb-3"></i>
-                <h3 class="font-serif text-xl font-bold text-vellora-dark">Kerudung tidak ditemukan</h3>
-                <p class="text-sm text-vellora-muted mt-1">Coba gunakan kata kunci lain atau tampilkan semua kategori.</p>
-                <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-vellora-pink text-white text-sm font-semibold hover:bg-vellora-pinkDark transition">
-                    Reset Pencarian
+      <!-- HERO SECTION -->
+      <section
+        id="beranda"
+        class="relative overflow-hidden bg-gradient-to-br from-vellora-beige via-vellora-cream to-vellora-pinkLight/60 py-14 sm:py-20 lg:py-24 border-b border-vellora-sand"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-vellora-sand text-xs font-semibold text-vellora-pinkDark shadow-sm"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-vellora-pinkDark animate-pulse"
+                ></span>
+                Koleksi Daily & Kampus Terbaru 2026
+              </div>
+              <h1
+                class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-vellora-dark leading-tight"
+              >
+                Anggun & Nyaman di Setiap Langkah
+                <span class="italic text-vellora-pinkDark"
+                  >Muslimah Aktif.</span
+                >
+              </h1>
+              <p
+                class="text-vellora-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              >
+                Temukan berbagai pilihan kerudung berbahan adem, mudah dibentuk,
+                modis untuk kuliah maupun aktivitas harian, dengan harga ramah
+                di kantong mahasiswi,Remaja,tersedia untuk Hampers,Paket kado
+                ulangtahun, Gif untuk hari guru, (Bisa request).
+              </p>
+              <div
+                class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
+              >
+                <a
+                  href="#katalog"
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-vellora-dark text-white font-semibold text-sm hover:bg-vellora-pinkDark transition shadow-md flex items-center justify-center gap-2"
+                >
+                  <span>Lihat Katalog</span>
+                  <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+                <button
+                  onclick="openOrderModal()"
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-vellora-dark border border-vellora-sand font-semibold text-sm hover:bg-vellora-beige transition flex items-center justify-center gap-2"
+                >
+                  <i class="fa-brands fa-whatsapp text-green-600 text-base"></i>
+                  <span>Pesan via WhatsApp</span>
                 </button>
-            </div>
-        </section>
+              </div>
 
-        <!-- ================= CARA PEMESANAN SECTION ================= -->
-        <section id="cara-pesan" class="bg-vellora-beige/80 py-16 border-y border-vellora-sand">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-vellora-pinkDark">Praktis & Cepat</span>
-                    <h2 class="font-serif text-3xl font-bold text-vellora-dark mt-1">Cara Pemesanan</h2>
-                    <p class="text-sm text-vellora-muted mt-2">Hanya 3 langkah mudah untuk mendapatkan kerudung favoritmu tanpa perlu datang ke toko.</p>
+              <div
+                class="grid grid-cols-3 gap-4 pt-6 border-t border-vellora-sand/80 max-w-lg mx-auto lg:mx-0"
+              >
+                <div>
+                  <p
+                    class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark"
+                  >
+                    Adem
+                  </p>
+                  <p class="text-xs text-vellora-muted">Bahan Pilihan Nyaman</p>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                    <div class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative">
-                        <div class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4">1</div>
-                        <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">Pilih Katalog & Warna</h3>
-                        <p class="text-sm text-vellora-muted leading-relaxed">
-                            Jelajahi katalog kerudung Vellora & Co, cek ketersediaan stok, lalu pilih warna yang sesuai dengan gaya berpakaianmu.
-                        </p>
-                    </div>
-                    <div class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative">
-                        <div class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4">2</div>
-                        <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">Isi Form Pemesanan</h3>
-                        <p class="text-sm text-vellora-muted leading-relaxed">
-                            Klik tombol <strong>Pesan Sekarang</strong>, isi nama lengkapmu, jenis kerudung, warna, jumlah, serta alamat pengiriman.
-                        </p>
-                    </div>
-                    <div class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative">
-                        <div class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4">3</div>
-                        <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">Kirim ke WhatsApp Admin</h3>
-                        <p class="text-sm text-vellora-muted leading-relaxed">
-                            Format pesanan otomatis tersusun dan langsung dikirim ke WhatsApp admin kami untuk konfirmasi total ongkir & pengiriman.
-                        </p>
-                    </div>
+                <div>
+                  <p
+                    class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark"
+                  >
+                    15K–50K
+                  </p>
+                  <p class="text-xs text-vellora-muted">Harga Terjangkau</p>
                 </div>
+                <div>
+                  <p
+                    class="font-serif text-xl sm:text-2xl font-bold text-vellora-dark"
+                  >
+                    Fast
+                  </p>
+                  <p class="text-xs text-vellora-muted">Order Mudah via WA</p>
+                </div>
+              </div>
             </div>
-        </section>
+
+            <div class="lg:col-span-5">
+              <div class="relative mx-auto max-w-md">
+                <div
+                  class="absolute -inset-3 bg-vellora-pink/25 rounded-[2rem] rotate-3"
+                ></div>
+                <div
+                  class="relative bg-white p-6 rounded-[2rem] shadow-lg border border-vellora-sand"
+                >
+                  <div
+                    class="aspect-[4/3] rounded-2xl bg-gradient-to-b from-vellora-beige to-vellora-pinkLight flex flex-col items-center justify-center p-6 relative overflow-hidden"
+                  >
+                    <!-- Ganti nama file / URL gambar kerudung kamu di atribut src di bawah ini -->
+                    <img
+                      src="img/Hamperts.jpeg"
+                      alt="Pashmina Silk Premium"
+                      class="w-full h-full object-cover rounded-xl shadow-sm"
+                    />
+                    <span
+                      class="absolute bottom-3 text-xs font-semibold tracking-wider uppercase text-vellora-pinkDark bg-white/95 px-3 py-1 rounded-full shadow-xs"
+                      >Best Seller Kampus</span
+                    >
+                  </div>
+                  <div class="mt-4 flex items-center justify-between">
+                    <div>
+                      <h3
+                        class="font-serif text-lg font-bold text-vellora-dark"
+                      >
+                        Pashmina Silk Premium
+                      </h3>
+                      <p class="text-xs text-vellora-muted">
+                        Lembut, flowy & tidak mudah kusut
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KATALOG PRODUK SECTION ================= -->
+      <section
+        id="katalog"
+        class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-vellora-pinkDark"
+            >Koleksi Pilihan</span
+          >
+          <h2
+            class="font-serif text-3xl sm:text-4xl font-bold text-vellora-dark mt-1"
+          >
+            Katalog Kerudung Vellora & Co
+          </h2>
+          <p class="text-sm sm:text-base text-vellora-muted mt-2">
+            Pilih model dan klik bulat warna pada kartu untuk melihat pratinjau
+            warna sebelum memesan.
+          </p>
+        </div>
+
+        <div
+          class="bg-white p-4 rounded-2xl border border-vellora-sand shadow-sm mb-8 flex flex-col md:flex-row gap-4 justify-between items-center"
+        >
+          <div
+            id="category-filters"
+            class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto"
+          >
+            <button
+              onclick="setCategory('Semua')"
+              data-cat="Semua"
+              class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-dark text-white transition"
+            >
+              Semua Model
+            </button>
+            <button
+              onclick="setCategory('Pashmina')"
+              data-cat="Pashmina"
+              class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition"
+            >
+              Pashmina
+            </button>
+            <button
+              onclick="setCategory('Segi Empat')"
+              data-cat="Segi Empat"
+              class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition"
+            >
+              Segi Empat
+            </button>
+            <button
+              onclick="setCategory('Bergo')"
+              data-cat="Bergo"
+              class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition"
+            >
+              Bergo
+            </button>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"
+            ></i>
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderCatalog()"
+              placeholder="Cari nama atau bahan kerudung..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-vellora-cream border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark transition"
+            />
+          </div>
+        </div>
+
+        <div
+          id="product-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+        ></div>
+
+        <div
+          id="empty-catalog-state"
+          class="hidden text-center py-16 bg-white rounded-3xl border border-vellora-sand"
+        >
+          <i
+            class="fa-regular fa-face-frown text-4xl text-vellora-pink mb-3"
+          ></i>
+          <h3 class="font-serif text-xl font-bold text-vellora-dark">
+            Kerudung tidak ditemukan
+          </h3>
+          <p class="text-sm text-vellora-muted mt-1">
+            Coba gunakan kata kunci lain atau tampilkan semua kategori.
+          </p>
+          <button
+            onclick="resetFilters()"
+            class="mt-4 px-5 py-2 rounded-full bg-vellora-pink text-white text-sm font-semibold hover:bg-vellora-pinkDark transition"
+          >
+            Reset Pencarian
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= CARA PEMESANAN SECTION ================= -->
+      <section
+        id="cara-pesan"
+        class="bg-vellora-beige/80 py-16 border-y border-vellora-sand"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto mb-12">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-vellora-pinkDark"
+              >Praktis & Cepat</span
+            >
+            <h2 class="font-serif text-3xl font-bold text-vellora-dark mt-1">
+              Cara Pemesanan
+            </h2>
+            <p class="text-sm text-vellora-muted mt-2">
+              Hanya 3 langkah mudah untuk mendapatkan kerudung favoritmu tanpa
+              perlu datang ke toko.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div
+              class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4"
+              >
+                1
+              </div>
+              <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">
+                Pilih Katalog & Warna
+              </h3>
+              <p class="text-sm text-vellora-muted leading-relaxed">
+                Jelajahi katalog kerudung Vellora & Co, cek ketersediaan stok,
+                lalu pilih warna yang sesuai dengan gaya berpakaianmu.
+              </p>
+            </div>
+            <div
+              class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4"
+              >
+                2
+              </div>
+              <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">
+                Isi Form Pemesanan
+              </h3>
+              <p class="text-sm text-vellora-muted leading-relaxed">
+                Klik tombol <strong>Pesan Sekarang</strong>, isi nama lengkapmu,
+                jenis kerudung, warna, jumlah, serta alamat pengiriman.
+              </p>
+            </div>
+            <div
+              class="bg-white p-7 rounded-3xl border border-vellora-sand shadow-sm relative"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-vellora-pinkLight text-vellora-pinkDark font-serif font-bold text-xl flex items-center justify-center mb-4"
+              >
+                3
+              </div>
+              <h3 class="font-serif text-xl font-bold text-vellora-dark mb-2">
+                Kirim ke WhatsApp Admin
+              </h3>
+              <p class="text-sm text-vellora-muted leading-relaxed">
+                Format pesanan otomatis tersusun dan langsung dikirim ke
+                WhatsApp admin kami untuk konfirmasi total ongkir & pengiriman.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ================= PANEL ADMIN TERPROTEKSI (CRUD LENGKAP) ================= -->
-    <section id="admin-view" class="hidden py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-vellora-sand mb-8">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Sesi Terautentikasi: admin@vellora.co</span>
-                </div>
-                <h1 class="font-serif text-3xl font-bold text-vellora-dark">Dashboard Admin Vellora & Co</h1>
-                <p class="text-sm text-vellora-muted">Kelola CRUD barang kerudung, varian warna, stok real-time, serta verifikasi pesanan pelanggan.</p>
+    <section
+      id="admin-view"
+      class="hidden py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in"
+    >
+      <div
+        class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-vellora-sand mb-8"
+      >
+        <div>
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+            ></span>
+            <span>Sesi Terautentikasi: admin@vellora.co</span>
+          </div>
+          <h1 class="font-serif text-3xl font-bold text-vellora-dark">
+            Dashboard Admin Vellora & Co
+          </h1>
+          <p class="text-sm text-vellora-muted">
+            Kelola CRUD barang kerudung, varian warna, stok real-time, serta
+            verifikasi pesanan pelanggan.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="openProductCrudModal()"
+            class="px-5 py-2.5 rounded-full bg-vellora-pinkDark hover:bg-vellora-dark text-white text-sm font-semibold shadow-sm transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Tambah Kerudung Baru</span>
+          </button>
+          <button
+            onclick="openResetConfirmModal()"
+            class="px-4 py-2.5 rounded-full bg-white text-vellora-muted border border-vellora-sand text-xs sm:text-sm font-semibold hover:bg-vellora-beige hover:text-vellora-dark transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-rotate-left text-xs"></i>
+            <span>Reset Data Awal</span>
+          </button>
+          <button
+            onclick="switchView('store')"
+            class="px-4 py-2.5 rounded-full bg-vellora-beige text-vellora-dark border border-vellora-sand text-xs sm:text-sm font-semibold hover:bg-vellora-sand transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-store text-xs"></i>
+            <span>Etalase</span>
+          </button>
+          <button
+            onclick="logoutAdmin()"
+            class="px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div
+          class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm"
+        >
+          <span class="text-xs text-vellora-muted font-medium"
+            >Total Model Kerudung</span
+          >
+          <p
+            id="stat-total-products"
+            class="font-serif text-2xl font-bold text-vellora-dark mt-1"
+          >
+            6
+          </p>
+        </div>
+        <div
+          class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm"
+        >
+          <span class="text-xs text-vellora-muted font-medium"
+            >Total Unit Stok</span
+          >
+          <p
+            id="stat-total-stock"
+            class="font-serif text-2xl font-bold text-emerald-600 mt-1"
+          >
+            78 pcs
+          </p>
+        </div>
+        <div
+          class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm"
+        >
+          <span class="text-xs text-vellora-muted font-medium"
+            >Pesanan Menunggu</span
+          >
+          <p
+            id="stat-pending-orders"
+            class="font-serif text-2xl font-bold text-amber-600 mt-1"
+          >
+            1
+          </p>
+        </div>
+        <div
+          class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm"
+        >
+          <span class="text-xs text-vellora-muted font-medium"
+            >Estimasi Pendapatan</span
+          >
+          <p
+            id="stat-total-revenue"
+            class="font-serif text-xl sm:text-2xl font-bold text-vellora-pinkDark mt-1"
+          >
+            Rp 105.000
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex items-center gap-2 mb-6 border-b border-vellora-sand pb-3"
+      >
+        <button
+          type="button"
+          onclick="setAdminTab('products')"
+          id="tab-btn-products"
+          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-vellora-dark text-white transition flex items-center gap-2"
+        >
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Data Barang Kerudung (CRUD)</span>
+        </button>
+        <button
+          type="button"
+          onclick="setAdminTab('orders')"
+          id="tab-btn-orders"
+          class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition flex items-center gap-2"
+        >
+          <i class="fa-solid fa-receipt"></i>
+          <span>Pesanan Masuk</span>
+          <span
+            id="tab-orders-count"
+            class="px-2 py-0.5 text-[10px] rounded-full bg-vellora-pinkDark text-white"
+            >2</span
+          >
+        </button>
+      </div>
+
+      <div
+        id="admin-tab-products"
+        class="bg-white p-6 rounded-3xl border border-vellora-sand shadow-sm space-y-5"
+      >
+        <div
+          class="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        >
+          <div>
+            <h2 class="font-serif text-xl font-bold text-vellora-dark">
+              Daftar Katalog Barang Kerudung
+            </h2>
+            <p class="text-xs text-vellora-muted">
+              Kelola detail produk, varian warna, harga, serta stok ketersediaan
+              secara real-time.
+            </p>
+          </div>
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+          >
+            <div
+              class="flex items-center gap-1.5 bg-vellora-beige/80 border border-vellora-sand rounded-full px-3 py-1"
+            >
+              <i class="fa-brands fa-whatsapp text-green-600 text-xs"></i>
+              <input
+                type="tel"
+                id="admin-wa-setting-input"
+                placeholder="6281234567890"
+                class="w-32 sm:w-36 bg-transparent text-xs font-semibold text-vellora-dark focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="saveAdminWhatsappNumber()"
+                class="px-2.5 py-1 rounded-full bg-green-600 hover:bg-green-700 text-white text-[10px] font-bold transition"
+              >
+                Simpan WA
+              </button>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="openProductCrudModal()" class="px-5 py-2.5 rounded-full bg-vellora-pinkDark hover:bg-vellora-dark text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-plus text-xs"></i>
-                    <span>Tambah Kerudung Baru</span>
-                </button>
-                <button onclick="openResetConfirmModal()" class="px-4 py-2.5 rounded-full bg-white text-vellora-muted border border-vellora-sand text-xs sm:text-sm font-semibold hover:bg-vellora-beige hover:text-vellora-dark transition flex items-center gap-2">
-                    <i class="fa-solid fa-rotate-left text-xs"></i>
-                    <span>Reset Data Awal</span>
-                </button>
-                <button onclick="switchView('store')" class="px-4 py-2.5 rounded-full bg-vellora-beige text-vellora-dark border border-vellora-sand text-xs sm:text-sm font-semibold hover:bg-vellora-sand transition flex items-center gap-2">
-                    <i class="fa-solid fa-store text-xs"></i>
-                    <span>Etalase</span>
-                </button>
-                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
-                    <span>Keluar</span>
-                </button>
+            <div class="relative">
+              <i
+                class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-xs"
+              ></i>
+              <input
+                type="text"
+                id="admin-prod-search"
+                oninput="renderAdminPanel()"
+                placeholder="Cari nama/bahan kerudung..."
+                class="w-full sm:w-56 pl-9 pr-3.5 py-2 rounded-full bg-vellora-cream border border-vellora-sand text-xs focus:outline-none focus:border-vellora-pinkDark"
+              />
             </div>
+            <select
+              id="admin-prod-cat-filter"
+              onchange="renderAdminPanel()"
+              class="px-3.5 py-2 rounded-full bg-vellora-cream border border-vellora-sand text-xs font-semibold focus:outline-none focus:border-vellora-pinkDark"
+            >
+              <option value="Semua">Semua Kategori</option>
+              <option value="Pashmina">Pashmina</option>
+              <option value="Segi Empat">Segi Empat</option>
+              <option value="Bergo">Bergo</option>
+            </select>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm">
-                <span class="text-xs text-vellora-muted font-medium">Total Model Kerudung</span>
-                <p id="stat-total-products" class="font-serif text-2xl font-bold text-vellora-dark mt-1">6</p>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm">
-                <span class="text-xs text-vellora-muted font-medium">Total Unit Stok</span>
-                <p id="stat-total-stock" class="font-serif text-2xl font-bold text-emerald-600 mt-1">78 pcs</p>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm">
-                <span class="text-xs text-vellora-muted font-medium">Pesanan Menunggu</span>
-                <p id="stat-pending-orders" class="font-serif text-2xl font-bold text-amber-600 mt-1">1</p>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-vellora-sand shadow-sm">
-                <span class="text-xs text-vellora-muted font-medium">Estimasi Pendapatan</span>
-                <p id="stat-total-revenue" class="font-serif text-xl sm:text-2xl font-bold text-vellora-pinkDark mt-1">Rp 105.000</p>
-            </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[840px]">
+            <thead>
+              <tr
+                class="border-b border-vellora-sand text-[11px] uppercase tracking-wider text-vellora-muted bg-vellora-beige/50"
+              >
+                <th class="py-3.5 px-3 rounded-tl-xl">Gambar</th>
+                <th class="py-3.5 px-3">Produk Kerudung</th>
+                <th class="py-3.5 px-3">Kategori & Bahan</th>
+                <th class="py-3.5 px-3">Varian Warna</th>
+                <th class="py-3.5 px-3">Harga</th>
+                <th class="py-3.5 px-3 text-center">Kontrol Stok</th>
+                <th class="py-3.5 px-3">Status</th>
+                <th class="py-3.5 px-3 text-right rounded-tr-xl">Aksi CRUD</th>
+              </tr>
+            </thead>
+            <tbody
+              id="admin-product-table"
+              class="divide-y divide-vellora-sand/60 text-sm"
+            ></tbody>
+          </table>
         </div>
+      </div>
 
-        <div class="flex items-center gap-2 mb-6 border-b border-vellora-sand pb-3">
-            <button type="button" onclick="setAdminTab('products')" id="tab-btn-products" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-vellora-dark text-white transition flex items-center gap-2">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>Data Barang Kerudung (CRUD)</span>
-            </button>
-            <button type="button" onclick="setAdminTab('orders')" id="tab-btn-orders" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-vellora-beige text-vellora-dark hover:bg-vellora-sand transition flex items-center gap-2">
-                <i class="fa-solid fa-receipt"></i>
-                <span>Pesanan Masuk</span>
-                <span id="tab-orders-count" class="px-2 py-0.5 text-[10px] rounded-full bg-vellora-pinkDark text-white">2</span>
-            </button>
+      <div
+        id="admin-tab-orders"
+        class="hidden bg-white p-6 rounded-3xl border border-vellora-sand shadow-sm space-y-5"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div>
+            <h2 class="font-serif text-xl font-bold text-vellora-dark">
+              Daftar Pesanan Masuk Pelanggan
+            </h2>
+            <p class="text-xs text-vellora-muted">
+              Pantau pesanan dari etalase, perbarui status pengiriman, atau
+              hubungi pembeli via WhatsApp.
+            </p>
+          </div>
+          <select
+            id="admin-order-filter"
+            onchange="renderAdminPanel()"
+            class="text-xs font-semibold px-4 py-2 rounded-full border border-vellora-sand bg-vellora-cream focus:outline-none"
+          >
+            <option value="Semua">Semua Status Pesanan</option>
+            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Dikirim">Dikirim</option>
+            <option value="Selesai">Selesai</option>
+          </select>
         </div>
-
-        <div id="admin-tab-products" class="bg-white p-6 rounded-3xl border border-vellora-sand shadow-sm space-y-5">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-serif text-xl font-bold text-vellora-dark">Daftar Katalog Barang Kerudung</h2>
-                    <p class="text-xs text-vellora-muted">Kelola detail produk, varian warna, harga, serta stok ketersediaan secara real-time.</p>
-                </div>
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                    <div class="flex items-center gap-1.5 bg-vellora-beige/80 border border-vellora-sand rounded-full px-3 py-1">
-                        <i class="fa-brands fa-whatsapp text-green-600 text-xs"></i>
-                        <input type="tel" id="admin-wa-setting-input" placeholder="6281234567890"
-                            class="w-32 sm:w-36 bg-transparent text-xs font-semibold text-vellora-dark focus:outline-none">
-                        <button type="button" onclick="saveAdminWhatsappNumber()"
-                            class="px-2.5 py-1 rounded-full bg-green-600 hover:bg-green-700 text-white text-[10px] font-bold transition">
-                            Simpan WA
-                        </button>
-                    </div>
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-xs"></i>
-                        <input type="text" id="admin-prod-search" oninput="renderAdminPanel()" placeholder="Cari nama/bahan kerudung..."
-                            class="w-full sm:w-56 pl-9 pr-3.5 py-2 rounded-full bg-vellora-cream border border-vellora-sand text-xs focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                    <select id="admin-prod-cat-filter" onchange="renderAdminPanel()"
-                        class="px-3.5 py-2 rounded-full bg-vellora-cream border border-vellora-sand text-xs font-semibold focus:outline-none focus:border-vellora-pinkDark">
-                        <option value="Semua">Semua Kategori</option>
-                        <option value="Pashmina">Pashmina</option>
-                        <option value="Segi Empat">Segi Empat</option>
-                        <option value="Bergo">Bergo</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse min-w-[840px]">
-                    <thead>
-                        <tr class="border-b border-vellora-sand text-[11px] uppercase tracking-wider text-vellora-muted bg-vellora-beige/50">
-                            <th class="py-3.5 px-3 rounded-tl-xl">Gambar</th>
-                            <th class="py-3.5 px-3">Produk Kerudung</th>
-                            <th class="py-3.5 px-3">Kategori & Bahan</th>
-                            <th class="py-3.5 px-3">Varian Warna</th>
-                            <th class="py-3.5 px-3">Harga</th>
-                            <th class="py-3.5 px-3 text-center">Kontrol Stok</th>
-                            <th class="py-3.5 px-3">Status</th>
-                            <th class="py-3.5 px-3 text-right rounded-tr-xl">Aksi CRUD</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-product-table" class="divide-y divide-vellora-sand/60 text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="admin-tab-orders" class="hidden bg-white p-6 rounded-3xl border border-vellora-sand shadow-sm space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-serif text-xl font-bold text-vellora-dark">Daftar Pesanan Masuk Pelanggan</h2>
-                    <p class="text-xs text-vellora-muted">Pantau pesanan dari etalase, perbarui status pengiriman, atau hubungi pembeli via WhatsApp.</p>
-                </div>
-                <select id="admin-order-filter" onchange="renderAdminPanel()" class="text-xs font-semibold px-4 py-2 rounded-full border border-vellora-sand bg-vellora-cream focus:outline-none">
-                    <option value="Semua">Semua Status Pesanan</option>
-                    <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
-                    <option value="Diproses">Diproses</option>
-                    <option value="Dikirim">Dikirim</option>
-                    <option value="Selesai">Selesai</option>
-                </select>
-            </div>
-            <div id="admin-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
+        <div
+          id="admin-orders-list"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        ></div>
+      </div>
     </section>
 
     <!-- ================= MODAL CREATE / UPDATE BARANG KERUDUNG (CRUD) ================= -->
-    <div id="crud-product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-vellora-cream w-full max-w-2xl rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in my-8">
-            <div class="bg-gradient-to-r from-vellora-beige to-vellora-pinkLight px-6 py-4 border-b border-vellora-sand flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-vellora-pinkDark text-white flex items-center justify-center shadow-sm">
-                        <i id="crud-modal-icon" class="fa-solid fa-plus"></i>
-                    </div>
-                    <div>
-                        <h3 id="crud-modal-title" class="font-serif text-xl font-bold text-vellora-dark">Tambah Kerudung Baru</h3>
-                        <p id="crud-modal-subtitle" class="text-xs text-vellora-muted">Lengkapi detail produk kerudung beserta varian warnanya</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeProductCrudModal()" class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <div
+      id="crud-product-modal"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-vellora-cream w-full max-w-2xl rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in my-8"
+      >
+        <div
+          class="bg-gradient-to-r from-vellora-beige to-vellora-pinkLight px-6 py-4 border-b border-vellora-sand flex items-center justify-between"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-2xl bg-vellora-pinkDark text-white flex items-center justify-center shadow-sm"
+            >
+              <i id="crud-modal-icon" class="fa-solid fa-plus"></i>
+            </div>
+            <div>
+              <h3
+                id="crud-modal-title"
+                class="font-serif text-xl font-bold text-vellora-dark"
+              >
+                Tambah Kerudung Baru
+              </h3>
+              <p id="crud-modal-subtitle" class="text-xs text-vellora-muted">
+                Lengkapi detail produk kerudung beserta varian warnanya
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeProductCrudModal()"
+            class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form
+          id="crud-product-form"
+          onsubmit="handleSaveProductCrud(event)"
+          class="p-6 space-y-4 max-h-[80vh] overflow-y-auto"
+        >
+          <input type="hidden" id="crud-prod-id" value="" />
+          <input type="hidden" id="crud-prod-image" value="" />
+
+          <div
+            id="crud-error-box"
+            class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2"
+          >
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="crud-error-text"
+              >Mohon lengkapi seluruh data produk dan minimal 1 varian
+              warna.</span
+            >
+          </div>
+
+          <div
+            class="p-4 rounded-2xl bg-vellora-beige/80 border border-vellora-sand space-y-3"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-vellora-dark"
+                  >Slot Gambar Kerudung</label
+                >
+                <span class="text-[11px] text-vellora-muted"
+                  >Unggah foto (JPG, PNG, WEBP maks. 1.5MB), masukkan URL, atau
+                  pilih preset sampel</span
+                >
+              </div>
+              <button
+                type="button"
+                onclick="clearCrudProductImage()"
+                class="px-3 py-1 rounded-full bg-white hover:bg-red-50 text-vellora-muted hover:text-red-600 border border-vellora-sand text-[11px] font-semibold transition flex items-center gap-1"
+              >
+                <i class="fa-regular fa-trash-can"></i>
+                <span>Hapus Gambar</span>
+              </button>
             </div>
 
-            <form id="crud-product-form" onsubmit="handleSaveProductCrud(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-                <input type="hidden" id="crud-prod-id" value="">
-                <input type="hidden" id="crud-prod-image" value="">
-
-                <div id="crud-error-box" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <span id="crud-error-text">Mohon lengkapi seluruh data produk dan minimal 1 varian warna.</span>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-4">
+                <div
+                  id="crud-image-preview-box"
+                  class="hijab-photo-slot w-full rounded-2xl bg-white border border-vellora-sand overflow-hidden relative flex flex-col items-center justify-center p-2 shadow-xs"
+                >
+                  <img
+                    id="crud-image-preview-img"
+                    src="img/Hamperts.jpeg"
+                    alt="Pratinjau kerudung"
+                    class="hidden w-full h-full object-cover rounded-xl"
+                    onerror="handleCrudPreviewImgError()"
+                  />
+                  <div
+                    id="crud-image-placeholder"
+                    class="flex flex-col items-center justify-center text-center p-2"
+                  >
+                    <svg
+                      id="crud-placeholder-svg"
+                      viewBox="0 0 200 160"
+                      class="w-24 h-20 drop-shadow-xs"
+                    >
+                      <path
+                        d="M100 16 C60 16, 38 50, 35 98 C32 124, 48 140, 72 143 L128 143 C152 140, 168 124, 165 98 C162 50, 140 16, 100 16 Z"
+                        fill="#D8A7B1"
+                      />
+                      <path
+                        d="M44 102 Q100 128 156 102 C152 128 132 143 100 145 C68 143 48 128 44 102 Z"
+                        fill="#B57A87"
+                        opacity="0.6"
+                      />
+                      <ellipse
+                        cx="100"
+                        cy="66"
+                        rx="28"
+                        ry="35"
+                        fill="#FAF8F5"
+                      />
+                    </svg>
+                    <span
+                      id="crud-image-status-label"
+                      class="text-[10px] font-semibold text-vellora-muted mt-1"
+                      >Slot Ilustrasi Default</span
+                    >
+                  </div>
                 </div>
+              </div>
 
-                <div class="p-4 rounded-2xl bg-vellora-beige/80 border border-vellora-sand space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-vellora-dark">Slot Gambar Kerudung</label>
-                            <span class="text-[11px] text-vellora-muted">Unggah foto (JPG, PNG, WEBP maks. 1.5MB), masukkan URL, atau pilih preset sampel</span>
-                        </div>
-                        <button type="button" onclick="clearCrudProductImage()" class="px-3 py-1 rounded-full bg-white hover:bg-red-50 text-vellora-muted hover:text-red-600 border border-vellora-sand text-[11px] font-semibold transition flex items-center gap-1">
-                            <i class="fa-regular fa-trash-can"></i>
-                            <span>Hapus Gambar</span>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                        <div class="sm:col-span-4">
-                            <div id="crud-image-preview-box" class="hijab-photo-slot w-full rounded-2xl bg-white border border-vellora-sand overflow-hidden relative flex flex-col items-center justify-center p-2 shadow-xs">
-                                <img id="crud-image-preview-img" src="Hamperts.jpeg" alt="Pratinjau kerudung" class="hidden w-full h-full object-cover rounded-xl" onerror="handleCrudPreviewImgError()">
-                                <div id="crud-image-placeholder" class="flex flex-col items-center justify-center text-center p-2">
-                                    <svg id="crud-placeholder-svg" viewBox="0 0 200 160" class="w-24 h-20 drop-shadow-xs">
-                                        <path d="M100 16 C60 16, 38 50, 35 98 C32 124, 48 140, 72 143 L128 143 C152 140, 168 124, 165 98 C162 50, 140 16, 100 16 Z" fill="#D8A7B1"/>
-                                        <path d="M44 102 Q100 128 156 102 C152 128 132 143 100 145 C68 143 48 128 44 102 Z" fill="#B57A87" opacity="0.6"/>
-                                        <ellipse cx="100" cy="66" rx="28" ry="35" fill="#FAF8F5"/>
-                                    </svg>
-                                    <span id="crud-image-status-label" class="text-[10px] font-semibold text-vellora-muted mt-1">Slot Ilustrasi Default</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="sm:col-span-8 space-y-2.5">
-                            <div id="crud-dropzone"
-                                onclick="document.getElementById('crud-image-file').click()"
-                                ondragover="handleCrudDragOver(event)"
-                                ondragleave="handleCrudDragLeave(event)"
-                                ondrop="handleCrudDrop(event)"
-                                class="cursor-pointer border-2 border-dashed border-vellora-sand hover:border-vellora-pinkDark bg-white/90 rounded-2xl p-3 text-center transition">
-                                <input type="file" id="crud-image-file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleCrudFileSelect(event)" class="hidden">
-                                <i class="fa-solid fa-cloud-arrow-up text-vellora-pinkDark text-lg mb-1"></i>
-                                <p class="text-xs font-semibold text-vellora-dark">Klik unggah atau tarik & lepas foto kerudung</p>
-                                <p class="text-[10px] text-vellora-muted">Format JPG, PNG, WEBP • Disarankan rasio portrait / 4:5</p>
-                            </div>
-
-                            <div>
-                                <label for="crud-image-url" class="block text-[11px] font-bold text-vellora-dark mb-1">Atau Masukkan URL Gambar</label>
-                                <input type="url" id="crud-image-url" oninput="handleCrudUrlInput(this.value)" placeholder="https://example.com/foto-kerudung.jpg"
-                                    class="w-full px-3 py-2 rounded-xl bg-white border border-vellora-sand text-xs focus:outline-none focus:border-vellora-pinkDark">
-                            </div>
-
-                            <div class="pt-0.5">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-vellora-muted block mb-1.5">Preset Sampel Cepat:</span>
-                                <div class="flex flex-wrap gap-1.5">
-                                    <button type="button" onclick="applySampleHijabImage('pashmina-pink')" class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition">
-                                        Sampel Pashmina Pink
-                                    </button>
-                                    <button type="button" onclick="applySampleHijabImage('voal-beige')" class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition">
-                                        Sampel Voal Beige
-                                    </button>
-                                    <button type="button" onclick="applySampleHijabImage('bergo-cream')" class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition">
-                                        Sampel Bergo Cream
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="crud-prod-name" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Nama Produk Kerudung <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" id="crud-prod-name" placeholder="Contoh: Pashmina Silk Premium" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                    <div>
-                        <label for="crud-prod-category" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Kategori <span class="text-red-500">*</span>
-                        </label>
-                        <select id="crud-prod-category" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                            <option value="Pashmina">Pashmina</option>
-                            <option value="Segi Empat">Segi Empat</option>
-                            <option value="Bergo">Bergo</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="crud-prod-material" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Jenis Bahan <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" id="crud-prod-material" placeholder="Contoh: Ceruty Babydoll / Voal Premium" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                    <div>
-                        <label for="crud-prod-badge" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Badge / Label Produk
-                        </label>
-                        <select id="crud-prod-badge"
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                            <option value="">Tanpa Label</option>
-                            <option value="Best Seller">Best Seller</option>
-                            <option value="Favorit">Favorit</option>
-                            <option value="Baru">Baru</option>
-                            <option value="Eksklusif">Eksklusif</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="crud-prod-price" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Harga (Rp) <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" id="crud-prod-price" min="1000" step="500" placeholder="35000" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                    <div>
-                        <label for="crud-prod-stock" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Jumlah Stok (Pcs) <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" id="crud-prod-stock" min="0" placeholder="20" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-vellora-beige/80 border border-vellora-sand space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-vellora-dark">
-                                Varian Warna Kerudung <span class="text-red-500">*</span>
-                            </label>
-                            <span class="text-[11px] text-vellora-muted">Tambahkan nama warna & pilih kode warna untuk pratinjau katalog</span>
-                        </div>
-                        <button type="button" onclick="addCrudColorRow()" class="px-3.5 py-1.5 rounded-full bg-vellora-dark text-white text-xs font-semibold hover:bg-vellora-pinkDark transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus text-[10px]"></i>
-                            <span>Tambah Warna</span>
-                        </button>
-                    </div>
-                    <div id="crud-color-list" class="space-y-2.5"></div>
+              <div class="sm:col-span-8 space-y-2.5">
+                <div
+                  id="crud-dropzone"
+                  onclick="document.getElementById('crud-image-file').click()"
+                  ondragover="handleCrudDragOver(event)"
+                  ondragleave="handleCrudDragLeave(event)"
+                  ondrop="handleCrudDrop(event)"
+                  class="cursor-pointer border-2 border-dashed border-vellora-sand hover:border-vellora-pinkDark bg-white/90 rounded-2xl p-3 text-center transition"
+                >
+                  <input
+                    type="file"
+                    id="crud-image-file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    onchange="handleCrudFileSelect(event)"
+                    class="hidden"
+                  />
+                  <i
+                    class="fa-solid fa-cloud-arrow-up text-vellora-pinkDark text-lg mb-1"
+                  ></i>
+                  <p class="text-xs font-semibold text-vellora-dark">
+                    Klik unggah atau tarik & lepas foto kerudung
+                  </p>
+                  <p class="text-[10px] text-vellora-muted">
+                    Format JPG, PNG, WEBP • Disarankan rasio portrait / 4:5
+                  </p>
                 </div>
 
                 <div>
-                    <label for="crud-prod-desc" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                        Deskripsi Singkat <span class="text-red-500">*</span>
-                    </label>
-                    <textarea id="crud-prod-desc" rows="2" placeholder="Jelaskan keunggulan bahan, kenyamanan, dan cocok dipakai untuk acara apa..." required
-                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"></textarea>
+                  <label
+                    for="crud-image-url"
+                    class="block text-[11px] font-bold text-vellora-dark mb-1"
+                    >Atau Masukkan URL Gambar</label
+                  >
+                  <input
+                    type="url"
+                    id="crud-image-url"
+                    oninput="handleCrudUrlInput(this.value)"
+                    placeholder="https://example.com/foto-kerudung.jpg"
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-vellora-sand text-xs focus:outline-none focus:border-vellora-pinkDark"
+                  />
                 </div>
 
-                <div class="pt-2 flex items-center justify-end gap-3 border-t border-vellora-sand">
-                    <button type="button" onclick="closeProductCrudModal()" class="px-5 py-2.5 rounded-full bg-vellora-beige text-vellora-dark text-xs sm:text-sm font-semibold hover:bg-vellora-sand transition">
-                        Batal
+                <div class="pt-0.5">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-vellora-muted block mb-1.5"
+                    >Preset Sampel Cepat:</span
+                  >
+                  <div class="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onclick="applySampleHijabImage('pashmina-pink')"
+                      class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition"
+                    >
+                      Sampel Pashmina Pink
                     </button>
-                    <button type="submit" id="crud-submit-btn" class="px-6 py-2.5 rounded-full bg-vellora-pinkDark hover:bg-vellora-dark text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Simpan Produk</span>
+                    <button
+                      type="button"
+                      onclick="applySampleHijabImage('voal-beige')"
+                      class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition"
+                    >
+                      Sampel Voal Beige
                     </button>
+                    <button
+                      type="button"
+                      onclick="applySampleHijabImage('bergo-cream')"
+                      class="px-2.5 py-1 rounded-full bg-white hover:bg-vellora-pinkLight border border-vellora-sand text-[10px] font-semibold text-vellora-dark transition"
+                    >
+                      Sampel Bergo Cream
+                    </button>
+                  </div>
                 </div>
-            </form>
-        </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="crud-prod-name"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Nama Produk Kerudung <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="crud-prod-name"
+                placeholder="Contoh: Pashmina Silk Premium"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+            <div>
+              <label
+                for="crud-prod-category"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Kategori <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="crud-prod-category"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              >
+                <option value="Pashmina">Pashmina</option>
+                <option value="Segi Empat">Segi Empat</option>
+                <option value="Bergo">Bergo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="crud-prod-material"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Jenis Bahan <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="crud-prod-material"
+                placeholder="Contoh: Ceruty Babydoll / Voal Premium"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+            <div>
+              <label
+                for="crud-prod-badge"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Badge / Label Produk
+              </label>
+              <select
+                id="crud-prod-badge"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              >
+                <option value="">Tanpa Label</option>
+                <option value="Best Seller">Best Seller</option>
+                <option value="Favorit">Favorit</option>
+                <option value="Baru">Baru</option>
+                <option value="Eksklusif">Eksklusif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="crud-prod-price"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Harga (Rp) <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="crud-prod-price"
+                min="1000"
+                step="500"
+                placeholder="35000"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+            <div>
+              <label
+                for="crud-prod-stock"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Jumlah Stok (Pcs) <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="crud-prod-stock"
+                min="0"
+                placeholder="20"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+          </div>
+
+          <div
+            class="p-4 rounded-2xl bg-vellora-beige/80 border border-vellora-sand space-y-3"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-vellora-dark"
+                >
+                  Varian Warna Kerudung <span class="text-red-500">*</span>
+                </label>
+                <span class="text-[11px] text-vellora-muted"
+                  >Tambahkan nama warna & pilih kode warna untuk pratinjau
+                  katalog</span
+                >
+              </div>
+              <button
+                type="button"
+                onclick="addCrudColorRow()"
+                class="px-3.5 py-1.5 rounded-full bg-vellora-dark text-white text-xs font-semibold hover:bg-vellora-pinkDark transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus text-[10px]"></i>
+                <span>Tambah Warna</span>
+              </button>
+            </div>
+            <div id="crud-color-list" class="space-y-2.5"></div>
+          </div>
+
+          <div>
+            <label
+              for="crud-prod-desc"
+              class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+            >
+              Deskripsi Singkat <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="crud-prod-desc"
+              rows="2"
+              placeholder="Jelaskan keunggulan bahan, kenyamanan, dan cocok dipakai untuk acara apa..."
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+            ></textarea>
+          </div>
+
+          <div
+            class="pt-2 flex items-center justify-end gap-3 border-t border-vellora-sand"
+          >
+            <button
+              type="button"
+              onclick="closeProductCrudModal()"
+              class="px-5 py-2.5 rounded-full bg-vellora-beige text-vellora-dark text-xs sm:text-sm font-semibold hover:bg-vellora-sand transition"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              id="crud-submit-btn"
+              class="px-6 py-2.5 rounded-full bg-vellora-pinkDark hover:bg-vellora-dark text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Simpan Produk</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- ================= MODAL KONFIRMASI HAPUS / RESET ================= -->
-    <div id="confirm-dialog-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-vellora-cream w-full max-w-md rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in p-6 text-center space-y-4">
-            <div id="confirm-dialog-icon-wrap" class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center text-2xl">
-                <i id="confirm-dialog-icon" class="fa-regular fa-trash-can"></i>
-            </div>
-            <div>
-                <h3 id="confirm-dialog-title" class="font-serif text-xl font-bold text-vellora-dark">Hapus Barang Kerudung?</h3>
-                <p id="confirm-dialog-message" class="text-sm text-vellora-muted mt-1.5 leading-relaxed">
-                    Produk ini akan dihapus secara permanen dari tabel admin dan etalase pelanggan.
-                </p>
-            </div>
-            <div class="flex items-center justify-center gap-3 pt-2">
-                <button type="button" onclick="closeConfirmDialog()" class="flex-1 py-2.5 rounded-full bg-vellora-beige text-vellora-dark text-sm font-semibold hover:bg-vellora-sand transition">
-                    Batal
-                </button>
-                <button type="button" id="confirm-dialog-action-btn" class="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition">
-                    Ya, Hapus
-                </button>
-            </div>
+    <div
+      id="confirm-dialog-modal"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-vellora-cream w-full max-w-md rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in p-6 text-center space-y-4"
+      >
+        <div
+          id="confirm-dialog-icon-wrap"
+          class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center text-2xl"
+        >
+          <i id="confirm-dialog-icon" class="fa-regular fa-trash-can"></i>
         </div>
+        <div>
+          <h3
+            id="confirm-dialog-title"
+            class="font-serif text-xl font-bold text-vellora-dark"
+          >
+            Hapus Barang Kerudung?
+          </h3>
+          <p
+            id="confirm-dialog-message"
+            class="text-sm text-vellora-muted mt-1.5 leading-relaxed"
+          >
+            Produk ini akan dihapus secara permanen dari tabel admin dan etalase
+            pelanggan.
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="closeConfirmDialog()"
+            class="flex-1 py-2.5 rounded-full bg-vellora-beige text-vellora-dark text-sm font-semibold hover:bg-vellora-sand transition"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            id="confirm-dialog-action-btn"
+            class="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition"
+          >
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- ================= MODAL LOGIN PANEL ADMIN ================= -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-vellora-cream w-full max-w-md rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in">
-            <div class="bg-gradient-to-r from-vellora-beige to-vellora-pinkLight px-6 py-5 border-b border-vellora-sand flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-vellora-pinkDark text-white flex items-center justify-center shadow-sm">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-bold text-vellora-dark">Login Admin</h3>
-                        <p class="text-xs text-vellora-muted">Area khusus pengelola toko Vellora & Co</p>
-                    </div>
-                </div>
-                <button onclick="closeLoginModal()" class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <div
+      id="admin-login-modal"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/65 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-vellora-cream w-full max-w-md rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in"
+      >
+        <div
+          class="bg-gradient-to-r from-vellora-beige to-vellora-pinkLight px-6 py-5 border-b border-vellora-sand flex items-center justify-between"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-2xl bg-vellora-pinkDark text-white flex items-center justify-center shadow-sm"
+            >
+              <i class="fa-solid fa-user-shield"></i>
             </div>
-
-            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
-                <div id="login-error-box" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
-                    <span id="login-error-text">Username/Email atau Password tidak sesuai.</span>
-                </div>
-
-                <div>
-                    <label for="admin-username" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                        Username / Email Admin
-                    </label>
-                    <div class="relative">
-                        <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"></i>
-                        <input type="text" id="admin-username" placeholder="admin@vellora.co" required
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                        Password
-                    </label>
-                    <div class="relative">
-                        <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"></i>
-                        <input type="password" id="admin-password" placeholder="Masukkan password admin" required
-                            class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-vellora-muted hover:text-vellora-dark p-1" aria-label="Tampilkan atau sembunyikan password">
-                            <i id="password-eye-icon" class="fa-regular fa-eye text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full py-3.5 rounded-full bg-vellora-dark hover:bg-vellora-pinkDark text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    <span>Masuk ke Admin</span>
-                </button>
-            </form>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-vellora-dark">
+                Login Admin
+              </h3>
+              <p class="text-xs text-vellora-muted">
+                Area khusus pengelola toko Vellora & Co
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="closeLoginModal()"
+            class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
+
+        <form
+          id="admin-login-form"
+          onsubmit="handleAdminLogin(event)"
+          class="p-6 space-y-4"
+        >
+          <div
+            id="login-error-box"
+            class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2.5"
+          >
+            <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+            <span id="login-error-text"
+              >Username/Email atau Password tidak sesuai.</span
+            >
+          </div>
+
+          <div>
+            <label
+              for="admin-username"
+              class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+            >
+              Username / Email Admin
+            </label>
+            <div class="relative">
+              <i
+                class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"
+              ></i>
+              <input
+                type="text"
+                id="admin-username"
+                placeholder="admin@vellora.co"
+                required
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="admin-password"
+              class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+            >
+              Password
+            </label>
+            <div class="relative">
+              <i
+                class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-vellora-muted text-sm"
+              ></i>
+              <input
+                type="password"
+                id="admin-password"
+                placeholder="Masukkan password admin"
+                required
+                class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility()"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-vellora-muted hover:text-vellora-dark p-1"
+                aria-label="Tampilkan atau sembunyikan password"
+              >
+                <i id="password-eye-icon" class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-vellora-dark hover:bg-vellora-pinkDark text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Masuk ke Admin</span>
+          </button>
+        </form>
+      </div>
     </div>
 
     <!-- ================= MODAL FORM PEMESANAN WHATSAPP ================= -->
-    <div id="order-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-vellora-cream w-full max-w-lg rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in my-8">
-            <div class="bg-vellora-beige px-6 py-4 border-b border-vellora-sand flex items-center justify-between">
-                <div>
-                    <h3 class="font-serif text-xl font-bold text-vellora-dark">Form Pemesanan Vellora & Co</h3>
-                    <p class="text-xs text-vellora-muted">Lengkapi data di bawah untuk langsung terhubung ke WhatsApp</p>
-                </div>
-                <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="whatsapp-order-form" onsubmit="handleOrderSubmit(event)" class="p-6 space-y-4">
-                <div id="form-error-box" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <span id="form-error-text">Mohon lengkapi nama dan jenis kerudung terlebih dahulu.</span>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-vellora-beige/80 border border-vellora-sand flex items-center gap-4">
-                    <div class="w-20 h-24 rounded-xl bg-white border border-vellora-sand overflow-hidden shrink-0 flex items-center justify-center relative">
-                        <img id="order-preview-img" src="" alt="Pratinjau produk pesanan" class="hidden w-full h-full object-cover" onerror="handleOrderPreviewImgError()">
-                        <div id="order-preview-svg-wrap" class="w-full h-full flex items-center justify-center p-1">
-                            <svg id="order-preview-svg" viewBox="0 0 200 160" class="w-16 h-16">
-                                <path id="order-svg-hijab" d="M100 16 C60 16, 38 50, 35 98 C32 124, 48 140, 72 143 L128 143 C152 140, 168 124, 165 98 C162 50, 140 16, 100 16 Z" fill="#D8A7B1"/>
-                                <path id="order-svg-shadow" d="M44 102 Q100 128 156 102 C152 128 132 143 100 145 C68 143 48 128 44 102 Z" fill="#B57A87" opacity="0.6"/>
-                                <ellipse cx="100" cy="66" rx="28" ry="35" fill="#FAF8F5"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-vellora-pinkDark block">Item Terpilih</span>
-                        <h4 id="order-preview-title" class="font-serif text-base font-bold text-vellora-dark truncate">Pashmina Silk Premium</h4>
-                        <p id="order-preview-meta" class="text-xs text-vellora-muted mt-0.5">Warna: Dusty Pink • Rp 45.000</p>
-                        <span id="order-preview-slot-badge" class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-vellora-dark border border-vellora-sand/70">
-                            Ilustrasi Varian
-                        </span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Nama Lengkap <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" id="cust-name" placeholder="Contoh: Aulia Rahma" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                    <div>
-                        <label for="cust-wa" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            No. WhatsApp <span class="text-red-500">*</span>
-                        </label>
-                        <input type="tel" id="cust-wa" placeholder="Contoh: 081234567890" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="cust-product" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                        Jenis Kerudung <span class="text-red-500">*</span>
-                    </label>
-                    <select id="cust-product" onchange="updateModalColorOptions(false)" required
-                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="cust-color" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Pilihan Warna <span class="text-red-500">*</span>
-                        </label>
-                        <select id="cust-color" onchange="updateOrderTotalPreview()" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                        </select>
-                    </div>
-                    <div>
-                        <label for="cust-qty" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                            Jumlah (Pcs) <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" id="cust-qty" min="1" max="50" value="1" oninput="updateOrderTotalPreview()" required
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="cust-address" class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5">
-                        Alamat Pengiriman <span class="text-red-500">*</span>
-                    </label>
-                    <textarea id="cust-address" rows="2" placeholder="Contoh: Jl. Sukabirus No. 12, Dayeuhkolot, Bandung" required
-                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"></textarea>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-vellora-beige border border-vellora-sand flex items-center justify-between">
-                    <div>
-                        <span class="text-xs text-vellora-muted block">Estimasi Total Produk</span>
-                        <span id="modal-stock-info" class="text-[11px] font-semibold text-emerald-700">Stok Tersedia</span>
-                    </div>
-                    <span id="modal-total-price" class="font-serif text-xl font-bold text-vellora-dark">Rp 45.000</span>
-                </div>
-
-                <button type="submit" id="submit-wa-btn" class="w-full py-3.5 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Kirim Pesanan ke WhatsApp</span>
-                </button>
-            </form>
-
-            <div id="wa-preview-box" class="hidden p-6 pt-0 space-y-4">
-                <div class="p-4 rounded-2xl bg-[#E7FFDB] border border-green-300 text-vellora-dark text-xs space-y-2">
-                    <div class="flex items-center justify-between font-bold text-green-800">
-                        <span><i class="fa-brands fa-whatsapp mr-1"></i> Pesan Siap Dikirim ke Admin (<span id="wa-target-number-label">+6281234567890</span>):</span>
-                        <button type="button" onclick="copyWhatsAppMessage()" class="underline hover:text-green-950">Salin Teks</button>
-                    </div>
-                    <pre id="wa-message-preview" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-gray-800 bg-white/70 p-3 rounded-xl"></pre>
-                </div>
-                <div class="flex gap-3">
-                    <a id="wa-direct-link" href="https://wa.me/6287867268046" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white text-center text-xs font-bold transition">
-                        Buka Aplikasi WhatsApp →
-                    </a>
-                    <button type="button" onclick="closeOrderModal()" class="px-5 py-3 rounded-full bg-vellora-beige text-vellora-dark text-xs font-semibold hover:bg-vellora-sand transition">
-                        Selesai
-                    </button>
-                </div>
-            </div>
+    <div
+      id="order-modal"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-vellora-dark/60 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-vellora-cream w-full max-w-lg rounded-3xl border border-vellora-sand shadow-2xl overflow-hidden animate-fade-in my-8"
+      >
+        <div
+          class="bg-vellora-beige px-6 py-4 border-b border-vellora-sand flex items-center justify-between"
+        >
+          <div>
+            <h3 class="font-serif text-xl font-bold text-vellora-dark">
+              Form Pemesanan Vellora & Co
+            </h3>
+            <p class="text-xs text-vellora-muted">
+              Lengkapi data di bawah untuk langsung terhubung ke WhatsApp
+            </p>
+          </div>
+          <button
+            onclick="closeOrderModal()"
+            class="w-9 h-9 rounded-full bg-white text-vellora-dark hover:bg-vellora-pink hover:text-white transition flex items-center justify-center"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
+
+        <form
+          id="whatsapp-order-form"
+          onsubmit="handleOrderSubmit(event)"
+          class="p-6 space-y-4"
+        >
+          <div
+            id="form-error-box"
+            class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2"
+          >
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="form-error-text"
+              >Mohon lengkapi nama dan jenis kerudung terlebih dahulu.</span
+            >
+          </div>
+
+          <div
+            class="p-3.5 rounded-2xl bg-vellora-beige/80 border border-vellora-sand flex items-center gap-4"
+          >
+            <div
+              class="w-20 h-24 rounded-xl bg-white border border-vellora-sand overflow-hidden shrink-0 flex items-center justify-center relative"
+            >
+              <img
+                id="order-preview-img"
+                src=""
+                alt="Pratinjau produk pesanan"
+                class="hidden w-full h-full object-cover"
+                onerror="handleOrderPreviewImgError()"
+              />
+              <div
+                id="order-preview-svg-wrap"
+                class="w-full h-full flex items-center justify-center p-1"
+              >
+                <svg
+                  id="order-preview-svg"
+                  viewBox="0 0 200 160"
+                  class="w-16 h-16"
+                >
+                  <path
+                    id="order-svg-hijab"
+                    d="M100 16 C60 16, 38 50, 35 98 C32 124, 48 140, 72 143 L128 143 C152 140, 168 124, 165 98 C162 50, 140 16, 100 16 Z"
+                    fill="#D8A7B1"
+                  />
+                  <path
+                    id="order-svg-shadow"
+                    d="M44 102 Q100 128 156 102 C152 128 132 143 100 145 C68 143 48 128 44 102 Z"
+                    fill="#B57A87"
+                    opacity="0.6"
+                  />
+                  <ellipse cx="100" cy="66" rx="28" ry="35" fill="#FAF8F5" />
+                </svg>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-vellora-pinkDark block"
+                >Item Terpilih</span
+              >
+              <h4
+                id="order-preview-title"
+                class="font-serif text-base font-bold text-vellora-dark truncate"
+              >
+                Pashmina Silk Premium
+              </h4>
+              <p
+                id="order-preview-meta"
+                class="text-xs text-vellora-muted mt-0.5"
+              >
+                Warna: Dusty Pink • Rp 45.000
+              </p>
+              <span
+                id="order-preview-slot-badge"
+                class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-vellora-dark border border-vellora-sand/70"
+              >
+                Ilustrasi Varian
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="cust-name"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Nama Lengkap <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="cust-name"
+                placeholder="Contoh: Aulia Rahma"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+            <div>
+              <label
+                for="cust-wa"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                No. WhatsApp <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                id="cust-wa"
+                placeholder="Contoh: 081234567890"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="cust-product"
+              class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+            >
+              Jenis Kerudung <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="cust-product"
+              onchange="updateModalColorOptions(false)"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+            ></select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="cust-color"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Pilihan Warna <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="cust-color"
+                onchange="updateOrderTotalPreview()"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              ></select>
+            </div>
+            <div>
+              <label
+                for="cust-qty"
+                class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+              >
+                Jumlah (Pcs) <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="cust-qty"
+                min="1"
+                max="50"
+                value="1"
+                oninput="updateOrderTotalPreview()"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="cust-address"
+              class="block text-xs font-bold uppercase tracking-wider text-vellora-dark mb-1.5"
+            >
+              Alamat Pengiriman <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="cust-address"
+              rows="2"
+              placeholder="Contoh: Jl. Sukabirus No. 12, Dayeuhkolot, Bandung"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-vellora-sand text-sm focus:outline-none focus:border-vellora-pinkDark"
+            ></textarea>
+          </div>
+
+          <div
+            class="p-3.5 rounded-2xl bg-vellora-beige border border-vellora-sand flex items-center justify-between"
+          >
+            <div>
+              <span class="text-xs text-vellora-muted block"
+                >Estimasi Total Produk</span
+              >
+              <span
+                id="modal-stock-info"
+                class="text-[11px] font-semibold text-emerald-700"
+                >Stok Tersedia</span
+              >
+            </div>
+            <span
+              id="modal-total-price"
+              class="font-serif text-xl font-bold text-vellora-dark"
+              >Rp 45.000</span
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="submit-wa-btn"
+            class="w-full py-3.5 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Kirim Pesanan ke WhatsApp</span>
+          </button>
+        </form>
+
+        <div id="wa-preview-box" class="hidden p-6 pt-0 space-y-4">
+          <div
+            class="p-4 rounded-2xl bg-[#E7FFDB] border border-green-300 text-vellora-dark text-xs space-y-2"
+          >
+            <div
+              class="flex items-center justify-between font-bold text-green-800"
+            >
+              <span
+                ><i class="fa-brands fa-whatsapp mr-1"></i> Pesan Siap Dikirim
+                ke Admin (<span id="wa-target-number-label">+6281234567890</span
+                >):</span
+              >
+              <button
+                type="button"
+                onclick="copyWhatsAppMessage()"
+                class="underline hover:text-green-950"
+              >
+                Salin Teks
+              </button>
+            </div>
+            <pre
+              id="wa-message-preview"
+              class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-gray-800 bg-white/70 p-3 rounded-xl"
+            ></pre>
+          </div>
+          <div class="flex gap-3">
+            <a
+              id="wa-direct-link"
+              href="https://wa.me/6287867268046"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white text-center text-xs font-bold transition"
+            >
+              Buka Aplikasi WhatsApp →
+            </a>
+            <button
+              type="button"
+              onclick="closeOrderModal()"
+              class="px-5 py-3 rounded-full bg-vellora-beige text-vellora-dark text-xs font-semibold hover:bg-vellora-sand transition"
+            >
+              Selesai
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-vellora-dark text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-3 animate-fade-in">
-        <i class="fa-solid fa-circle-check text-vellora-pink"></i>
-        <span id="toast-message">Berhasil diperbarui!</span>
+    <div
+      id="toast-notification"
+      class="fixed bottom-5 right-5 z-50 hidden bg-vellora-dark text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-3 animate-fade-in"
+    >
+      <i class="fa-solid fa-circle-check text-vellora-pink"></i>
+      <span id="toast-message">Berhasil diperbarui!</span>
     </div>
 
     <!-- ================= FOOTER ================= -->
     <footer class="bg-vellora-dark text-vellora-cream pt-14 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                        <span class="brand-logo-mark h-12 w-auto px-2.5 py-1 rounded-2xl bg-vellora-cream text-vellora-dark shadow-xs">
-                            <svg viewBox="0 0 280 120" class="h-full w-auto" role="img" aria-label="Logo Vellora &.CO">
-                                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M58 26 C40 22, 26 34, 30 48 C33 58, 46 60, 56 52 C68 42, 86 24, 98 15 C100 13, 101 16, 97 23 C81 51, 63 82, 50 103 C47 107, 44 105, 46 98 C50 82, 55 64, 56 52" stroke-width="2.4"/>
-                                    <path d="M99 17 C84 45, 66 77, 50 103" stroke-width="4.6"/>
-                                    <path d="M50 103 C60 88, 69 77, 78 72" stroke-width="3.2"/>
-                                    <path d="M52 91 C51 102, 62 106, 76 100 C102 88, 146 86, 188 94 C194 95, 198 99, 200 104" stroke-width="3.6"/>
-                                </g>
-                                <text x="74" y="77" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="24" font-weight="500" letter-spacing="3.5">ELLORA</text>
-                                <text x="195" y="45" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="13.5" font-weight="500" letter-spacing="1.5">&.CO</text>
-                            </svg>
-                        </span>
-                        <span class="font-serif text-2xl font-bold">Vellora & Co</span>
-                    </div>
-                    <p class="text-sm text-vellora-sand/80 leading-relaxed">
-                        Menghadirkan koleksi kerudung nyaman, modis, dan terjangkau untuk menemani aktivitas harian muslimah Indonesia.
-                    </p>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="font-serif text-lg font-semibold text-vellora-pink">Layanan Pelanggan</h4>
-                    <ul class="text-sm text-vellora-sand/80 space-y-2">
-                        <li><i class="fa-regular fa-clock mr-2 text-vellora-pink"></i>Senin – Sabtu: 08.00 – 22.00 WIB</li>
-                        <li><i class="fa-solid fa-truck-fast mr-2 text-vellora-pink"></i>Pengiriman setiap hari pukul 16.00 WIB</li>
-                        <li><i class="fa-solid fa-location-dot mr-2 text-vellora-pink"></i>Cianjur, Bandung, Jabodetabek, Jawa Barat, (Luar pulau Jawa Barat)</li>
-                    </ul>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="font-serif text-lg font-semibold text-vellora-pink">Ikuti & Hubungi Kami</h4>
-                    <p class="text-sm text-vellora-sand/80">Dapatkan inspirasi styling OOTD kampus & promo terbaru:</p>
-                    <div class="flex items-center gap-3 pt-1">
-                        <a href="https://www.instagram.com/vellora_fashion_c.o?utm_source=qr&dmpr=MWdiMmdkMm13N2trbg==" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vellora-pink hover:text-vellora-dark flex items-center justify-center transition" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram text-lg"></i>
-                        </a>
-                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vellora-pink hover:text-vellora-dark flex items-center justify-center transition" aria-label="TikTok">
-                            <i class="fa-brands fa-tiktok text-lg"></i>
-                        </a>
-                        <button onclick="openOrderModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-green-600 text-white flex items-center justify-center transition" aria-label="WhatsApp">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                        </button>
-                    </div>
-                </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span
+                class="brand-logo-mark h-12 w-auto px-2.5 py-1 rounded-2xl bg-vellora-cream text-vellora-dark shadow-xs"
+              >
+                <svg
+                  viewBox="0 0 280 120"
+                  class="h-full w-auto"
+                  role="img"
+                  aria-label="Logo Vellora &.CO"
+                >
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M58 26 C40 22, 26 34, 30 48 C33 58, 46 60, 56 52 C68 42, 86 24, 98 15 C100 13, 101 16, 97 23 C81 51, 63 82, 50 103 C47 107, 44 105, 46 98 C50 82, 55 64, 56 52"
+                      stroke-width="2.4"
+                    />
+                    <path d="M99 17 C84 45, 66 77, 50 103" stroke-width="4.6" />
+                    <path d="M50 103 C60 88, 69 77, 78 72" stroke-width="3.2" />
+                    <path
+                      d="M52 91 C51 102, 62 106, 76 100 C102 88, 146 86, 188 94 C194 95, 198 99, 200 104"
+                      stroke-width="3.6"
+                    />
+                  </g>
+                  <text
+                    x="74"
+                    y="77"
+                    fill="currentColor"
+                    font-family="'Playfair Display', Georgia, serif"
+                    font-size="24"
+                    font-weight="500"
+                    letter-spacing="3.5"
+                  >
+                    ELLORA
+                  </text>
+                  <text
+                    x="195"
+                    y="45"
+                    fill="currentColor"
+                    font-family="'Playfair Display', Georgia, serif"
+                    font-size="13.5"
+                    font-weight="500"
+                    letter-spacing="1.5"
+                  >
+                    &.CO
+                  </text>
+                </svg>
+              </span>
+              <span class="font-serif text-2xl font-bold">Vellora & Co</span>
             </div>
-            <div class="pt-6 text-center text-xs text-vellora-sand/60">
-                © 2026 Vellora & Co. Seluruh Hak Cipta Dilindungi.
+            <p class="text-sm text-vellora-sand/80 leading-relaxed">
+              Menghadirkan koleksi kerudung nyaman, modis, dan terjangkau untuk
+              menemani aktivitas harian muslimah Indonesia.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-serif text-lg font-semibold text-vellora-pink">
+              Layanan Pelanggan
+            </h4>
+            <ul class="text-sm text-vellora-sand/80 space-y-2">
+              <li>
+                <i class="fa-regular fa-clock mr-2 text-vellora-pink"></i>Senin
+                – Sabtu: 08.00 – 22.00 WIB
+              </li>
+              <li>
+                <i class="fa-solid fa-truck-fast mr-2 text-vellora-pink"></i
+                >Pengiriman setiap hari pukul 16.00 WIB
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot mr-2 text-vellora-pink"></i
+                >Cianjur, Bandung, Jabodetabek, Jawa Barat, (Luar pulau Jawa
+                Barat)
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-serif text-lg font-semibold text-vellora-pink">
+              Ikuti & Hubungi Kami
+            </h4>
+            <p class="text-sm text-vellora-sand/80">
+              Dapatkan inspirasi styling OOTD kampus & promo terbaru:
+            </p>
+            <div class="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.instagram.com/vellora_fashion_c.o?utm_source=qr&dmpr=MWdiMmdkMm13N2trbg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-vellora-pink hover:text-vellora-dark flex items-center justify-center transition"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram text-lg"></i>
+              </a>
+              <a
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-vellora-pink hover:text-vellora-dark flex items-center justify-center transition"
+                aria-label="TikTok"
+              >
+                <i class="fa-brands fa-tiktok text-lg"></i>
+              </a>
+              <button
+                onclick="openOrderModal()"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-green-600 text-white flex items-center justify-center transition"
+                aria-label="WhatsApp"
+              >
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+              </button>
             </div>
+          </div>
         </div>
+        <div class="pt-6 text-center text-xs text-vellora-sand/60">
+          © 2026 Vellora & Co. Seluruh Hak Cipta Dilindungi.
+        </div>
+      </div>
     </footer>
 
     <!-- File JavaScript Terpisah -->
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
