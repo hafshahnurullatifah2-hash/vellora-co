@@ -1,6 +1,6 @@
 // Nomor WhatsApp Admin Vellora & Co (Format Internasional tanpa + atau spasi)
 const DEFAULT_ADMIN_WHATSAPP_NUMBER = "6287867268046";
-const STORAGE_ADMIN_WA_KEY = "vellora_admin_wa_v1";
+const STORAGE_ADMIN_WA_KEY = "vellora_admin_wa_v2";
 
 function normalizeWhatsappNumber(rawNum) {
     let digits = String(rawNum || "").replace(/[^0-9]/g, "");
@@ -84,8 +84,8 @@ const ADMIN_CREDENTIALS = {
     password: "vellora26"
 };
 const ADMIN_SESSION_KEY = "vellora_admin_authenticated";
-const STORAGE_PRODUCTS_KEY = "vellora_products_v2";
-const STORAGE_ORDERS_KEY = "vellora_orders_v2";
+const STORAGE_PRODUCTS_KEY = "vellora_products_v4";
+const STORAGE_ORDERS_KEY = "vellora_orders_v4";
 const PRODUCT_IMAGE_PATHS = {
     "Bella.jpeg": "img/Bella.jpeg",
     "Hamperts.jpeg": "img/Hamperts.jpeg",
@@ -106,89 +106,112 @@ const DEFAULT_PRODUCTS = [
         id: "voal-paris",
         name: "Voal Paris Premium",
         category: "Segi Empat",
-        material: "Katun Voal Paris Halus",
+        material: "Voal Paris merupakan kain hijab yang memiliki tekstur halus, lembut, ringan, dan mudah dibentuk. Memiliki tampilan simpel dengan kesan elegan. Voal Paris Halus",
         badge: "Favorit",
-        price: 30000,
-        stock: 28,
-        image: "img/Bella.jpeg",
-        description: "Kerudung segi empat andalan mahasiswi. Tegak di dahi, ringan, adem, dan tidak menerawang.",
+        price: 20000,
+        stock: 30,
+        image: "img/Segi Empat.jpeg",
+        description: "Kerudung Voal Paris cocok digunakan untuk aktivitas sehari-hari. Bahannya ringan, nyaman dipakai, mudah ditata, dan mudah dipadukan dengan berbagai outfit. Pilihan tepat untuk tampilan simpel, anggun, dan stylish.",
         colors: [
             { name: "Warm Beige", hex: "#DECBB7" },
             { name: "Soft Blush", hex: "#EBC3CB" },
             { name: "Mocca", hex: "#9E8272" },
-            { name: "Charcoal", hex: "#4A4444" }
+            { name: "Charcoal", hex: "#4A4444" },
+            { name: "Hitam", hex: "#000000"},
+            { name: "Dusty Pink/ Mauve", hex: "#BB97A3"}
         ],
         selectedColorIndex: 0
     },
     {
-        id: "pashmina-ceruty",
-        name: "Pashmina Ceruty Babydoll",
-        category: "Pashmina",
-        material: "Ceruty Babydoll Armany",
-        badge: "",
-        price: 38000,
-        stock: 4,
-        image: "img/Pasmina Kaos.jpeg",
-        description: "Bahan bertekstur pasir lembut yang sangat mudah dibentuk draping cantik dan jatuh anggun.",
-        colors: [
-            { name: "Oatmeal", hex: "#DFD7CC" },
-            { name: "Mauve Pink", hex: "#C88EA7" },
-            { name: "Sage Olive", hex: "#9BA38E" },
-            { name: "Black", hex: "#2E2B2B" }
-        ],
-        selectedColorIndex: 0
-    },
-    {
-        id: "bergo-jersey",
-        name: "Bergo Instan Jersey",
+        id: "bergo",
+        name: "Bergo Instan Malay",
         category: "Bergo",
-        material: "Jersey Korea Premium",
+        material: "Bergo Malay umumnya menggunakan bahan jersey atau spandeks premium yang lembut, ringan, elastis, dan nyaman digunakan",
         badge: "Baru",
-        price: 35000,
+        price: 30000,
         stock: 15,
-        image: "img/Hamperts.jpeg",
-        description: "Praktis langsung pakai dalam 5 detik! Adem, elastis, dengan pet antem (anti tembem) yang rapi.",
+        image: "img/Bergo instan malay.jpeg",
+        description: "Bergo Malay memiliki desain simpel dan praktis dengan tampilan feminin dan elegan. Mudah digunakan tanpa perlu banyak jarum, cocok untuk aktivitas sehari-hari maupun bepergian.",
         colors: [
             { name: "Dusty Rose", hex: "#CE939F" },
             { name: "Vanilla Cream", hex: "#F2E9DC" },
-            { name: "Hazelnut", hex: "#AC8A73" }
+            { name: "Hazelnut", hex: "#AC8A73" },
+            { name: "Hitam", hex: "#000000"},
+            { name: "Light Gray", hex: "#D3D3D3"},
+            { name: "Caramel", hex: "• #613613"},
+            { name: "Mocha", hex: "#A38068"}
         ],
         selectedColorIndex: 0
     },
     {
-        id: "voal-motif",
-        name: "Voal Motif Eksklusif",
-        category: "Segi Empat",
-        material: "Voal Ultrafine Lasercut",
-        badge: "Eksklusif",
-        price: 55000,
-        stock: 9,
-        image: "img/Segi Empat.jpeg",
-        description: "Motif floral minimalis khas Vellora & Co dengan pinggiran lasercut rapi yang memberi kesan mewah.",
-        colors: [
-            { name: "Blush Floral", hex: "#E2B2BC" },
-            { name: "Champagne Sand", hex: "#E5D3BE" },
-            { name: "Terracotta Soft", hex: "#C68374" }
-        ],
-        selectedColorIndex: 0
-    },
-    {
-        id: "pashmina-plisket",
-        name: "Pashmina Plisket Lidi",
-        category: "Pashmina",
-        material: "Ceruty Babydoll Premium",
-        badge: "",
-        price: 38000,
-        stock: 0,
+        id: "pasmina",
+        name: "Pasmina Kaos",
+        category: "Pasmina",
+        material: "Pashmina kaos menggunakan bahan kaos yang lembut, adem, elastis, dan memiliki tekstur lentur sehingga nyaman digunakan.",
+        badge: "Best Seller",
+        price: 45000,
+        stock: 40,
         image: "img/Pasmina Kaos.jpeg",
-        description: "Lipit plisket rapat tanpa garis tengah, memberikan volume cantik dan tidak mudah lepek.",
+        description: "Pashmina kaos hadir dengan bahan yang nyaman dan mudah dibentuk. Memiliki tekstur lembut serta fleksibel, cocok untuk berbagai gaya hijab sehari-hari dengan tampilan simpel dan modis.",
         colors: [
-            { name: "Nude Peach", hex: "#E5C1B3" },
-            { name: "Dusty Lilac", hex: "#C3B1C8" },
-            { name: "Taupe", hex: "#9C8E85" }
+            { name: "Dusty Rose", hex: "#CE939F" },
+            { name: "Vanilla Cream", hex: "#F2E9DC" },
+            { name: "Hazelnut", hex: "#AC8A73" },
+            { name: "Hitam", hex: "#000000"},
+            { name: "Dusty Pink/ Mauve", hex: "#BB97A3"},
+            { name: "Beige Cream", hex: "#EEDEC5"},
+            { name: "Oat/Cream", hex: "#E8DEC8"},
+            { name: "Light Grey/Misty", hex: "#C5C8CE"}
         ],
         selectedColorIndex: 0
-    }
+    },
+    {
+        id: "Bella",
+        name: "Bella Square",
+        category: "Segi Empat",
+        material: "Menggunakan bahan Bella Premium yang memiliki tekstur lembut, halus, ringan, dan jatuh sehingga memberikan tampilan yang elegan",
+        badge: "Baru",
+        price: 20000,
+        stock: 50,
+        image: "img/Bella.jpeg",
+        description: "Kerudung segi empat Bella Premium hadir dengan bahan berkualitas yang nyaman digunakan dan mudah dibentuk. Cocok untuk melengkapi penampilan sehari-hari maupun acara formal.",
+        colors: [
+            { name: "Dusty Rose", hex: "#CE939F" },
+            { name: "Vanilla Cream", hex: "#F2E9DC" },
+            { name: "Hazelnut", hex: "#AC8A73" },
+            { name: "Hitam", hex: "#000000"},
+            { name: "Vanilla Cream", hex: "#F2E9DC"},
+            { name: "Mauve Tua", hex: "#A4477E"},
+            { name: "Beige", hex: "#D7BAAC"},
+            { name: "Deep Plum", hex: "#574057"},
+            { name: "Soft Blush Pink", hex: "#FFD5CE  "},
+            { name: "Sage Green", hex: "#A8CEB6 "},
+            { name: "Maroon", hex: "#800000"}
+        ],
+        selectedColorIndex: 0
+    },
+    {
+        id: "Pasmina",
+        name: "Pamsina Viscose",
+        category: "Pasmina",
+        material: "Pashmina Viscose menggunakan serat viscose yang memiliki tekstur lembut, halus, ringan, dan terasa adem saat digunakan.",
+        badge: "Baru",
+        price: 45000,
+        stock: 50,
+        image: "img/Pasmina Viscose.jpeg",
+        description: "Pashmina Viscose hadir dengan bahan yang lembut dan nyaman, memiliki karakteristik jatuh sehingga mudah ditata. Cocok untuk menunjang penampilan sehari-hari dengan kesan anggun dan elegan.",
+        colors: [
+            { name: "Dusty Rose", hex: "#CE939F" },
+            { name: "Vanilla Cream", hex: "#F2E9DC" },
+            { name: "Hazelnut", hex: "#AC8A73" },
+            { name: "Hitam", hex: "#000000"},
+            { name: "Vanilla Cream", hex: "#F2E9DC"},
+            { name: "Beige", hex: "#D7BAAC"},
+            { name: "Deep Plum", hex: "#574057"},
+            { name: "Peach Pink", hex: "#FF9A8A"},
+        ],
+        selectedColorIndex: 0
+    },
 ];
 
 const DEFAULT_ORDERS = [
